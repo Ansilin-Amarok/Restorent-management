@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 80px auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        .login-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff5722;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .btn-custom {
+            background: #ff5722;
+            color: #fff;
+            border-radius: 25px;
+            padding: 0.5rem 2rem;
+            font-weight: 500;
+            border: none;
+            width: 100%;
+        }
+        .btn-custom:hover {
+            background: #e64a19;
+        }
+        .form-control {
+            border-radius: 15px;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #333;
+        }
+        .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #ff5722;
+            text-decoration: none;
+        }
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="login-container">
+        <a href="Index.html" class="login-link">← Back to Home</a>
+        <div class="login-title">Login to FOODUNO</div>
+        <form>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn btn-custom mt-3">Login</button>
+        </form>
+        <a href="#" class="login-link">Forgot password?</a>
+        <a href="#" class="login-link">Create an account</a>
+    </div>
+   
+</body>
+</html>
