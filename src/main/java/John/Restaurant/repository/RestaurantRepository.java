@@ -1,7 +1,9 @@
-package John.Restaurant.repository;
+package john.restaurant.repository;
 
-import John.Restaurant.model.Restaurant;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import john.restaurant.model.Restaurant;
+
 import java.util.Optional;
 
 public interface RestaurantRepository extends JpaRepository<Restaurant, Long> {

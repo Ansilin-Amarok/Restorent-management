@@ -1,8 +1,10 @@
-package John.Restaurant.Controller;
+package john.restaurant.controller;
 
-import John.Restaurant.model.Cart;
-import John.Restaurant.repository.UserRepository;
 import jakarta.servlet.http.HttpSession;
+import john.restaurant.model.Cart;
+import john.restaurant.repository.UserRepository;
+
+import john.restaurant.service.RestaurantService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -17,7 +19,7 @@ public class HomeController {
     @Autowired
     private UserRepository userRepository;
     @Autowired
-    private John.Restaurant.service.RestaurantService restaurantService;
+    private RestaurantService restaurantService;
 
     @ModelAttribute
     public void addUserAttributes(Model model, Authentication authentication, HttpSession session){

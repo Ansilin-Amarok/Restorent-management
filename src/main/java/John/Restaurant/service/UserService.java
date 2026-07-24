@@ -1,11 +1,12 @@
-package John.Restaurant.service;
+package john.restaurant.service;
 
-import John.Restaurant.model.Role;
-import John.Restaurant.model.User;
-import John.Restaurant.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import john.restaurant.model.Role;
+import john.restaurant.model.User;
+import john.restaurant.repository.UserRepository;
 
 import java.util.Optional;
 

@@ -1,13 +1,14 @@
-package John.Restaurant.Controller;
+package john.restaurant.controller;
 
-import John.Restaurant.model.Cart;
-import John.Restaurant.model.Dish;
-import John.Restaurant.model.Order;
-import John.Restaurant.model.User;
-import John.Restaurant.repository.UserRepository;
-import John.Restaurant.service.DishService;
-import John.Restaurant.service.OrderService;
 import jakarta.servlet.http.HttpSession;
+import john.restaurant.model.Cart;
+import john.restaurant.model.Dish;
+import john.restaurant.model.Order;
+import john.restaurant.model.User;
+import john.restaurant.repository.UserRepository;
+import john.restaurant.service.DishService;
+import john.restaurant.service.OrderService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;

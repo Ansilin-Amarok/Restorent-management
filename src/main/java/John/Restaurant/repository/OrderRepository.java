@@ -1,8 +1,9 @@
-package John.Restaurant.repository;
+package john.restaurant.repository;
 
-import John.Restaurant.model.Order;
-import John.Restaurant.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import john.restaurant.model.Order;
+import john.restaurant.model.User;
 
 import java.util.List;
 

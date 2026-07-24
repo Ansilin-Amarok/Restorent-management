@@ -1,4 +1,4 @@
-package John.Restaurant.model;
+package john.restaurant.model;
 
 import java.util.ArrayList;
 import java.util.Iterator;

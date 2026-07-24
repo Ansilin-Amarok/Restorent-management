@@ -1,14 +1,15 @@
-package John.Restaurant.service;
+package john.restaurant.service;
 
-import John.Restaurant.model.Cart;
-import John.Restaurant.model.CartItem;
-import John.Restaurant.model.Dish;
-import John.Restaurant.model.Order;
-import John.Restaurant.model.OrderItem;
-import John.Restaurant.model.User;
-import John.Restaurant.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import john.restaurant.model.Cart;
+import john.restaurant.model.CartItem;
+import john.restaurant.model.Dish;
+import john.restaurant.model.Order;
+import john.restaurant.model.OrderItem;
+import john.restaurant.model.User;
+import john.restaurant.repository.OrderRepository;
 
 import java.util.List;
 

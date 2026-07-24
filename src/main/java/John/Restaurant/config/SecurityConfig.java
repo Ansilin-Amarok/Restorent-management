@@ -1,14 +1,16 @@
-package John.Restaurant.config;
+package john.restaurant.config;
 
-import John.Restaurant.model.User;
-import John.Restaurant.repository.UserRepository;
-import John.Restaurant.service.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
+import john.restaurant.model.User;
+import john.restaurant.repository.UserRepository;
+import john.restaurant.service.UserService;
+
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -63,7 +65,7 @@ public class SecurityConfig {
                     admin.setName("Administrator");
                     admin.setEmail("admin@local");
                     admin.setPassword("adminpass");
-                    admin.setRole(John.Restaurant.model.Role.ADMIN);
+                    admin.setRole(john.restaurant.model.Role.ADMIN);
                     userService.registerNewUser(admin);
                 }
             }catch(Exception ignored){}

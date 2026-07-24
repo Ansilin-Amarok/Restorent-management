@@ -1,9 +1,10 @@
-package John.Restaurant.service;
+package john.restaurant.service;
 
-import John.Restaurant.model.Dish;
-import John.Restaurant.repository.DishRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import john.restaurant.model.Dish;
+import john.restaurant.repository.DishRepository;
 
 import java.util.List;
 import java.util.Optional;

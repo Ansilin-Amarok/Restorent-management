@@ -1,8 +1,9 @@
-package John.Restaurant.repository;
+package john.restaurant.repository;
 
-import John.Restaurant.model.User;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import john.restaurant.model.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);

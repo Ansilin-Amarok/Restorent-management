@@ -1,12 +1,13 @@
-package John.Restaurant;
+package john.restaurant;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import John.Restaurant.model.Restaurant;
-import John.Restaurant.model.Dish;
-import John.Restaurant.repository.RestaurantRepository;
-import John.Restaurant.repository.DishRepository;
+
+import john.restaurant.model.Dish;
+import john.restaurant.model.Restaurant;
+import john.restaurant.repository.DishRepository;
+import john.restaurant.repository.RestaurantRepository;
 
 import org.springframework.boot.CommandLineRunner;
 

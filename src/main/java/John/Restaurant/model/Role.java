@@ -1,4 +1,4 @@
-package John.Restaurant.model;
+package john.restaurant.model;
 
 public enum Role {
     USER, ADMIN
