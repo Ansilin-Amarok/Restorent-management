@@ -1,0 +1,72 @@
+package John.Restaurant.config;
+
+import John.Restaurant.model.User;
+import John.Restaurant.repository.UserRepository;
+import John.Restaurant.service.UserService;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.boot.CommandLineRunner;
+import java.util.List;
+
+@Configuration
+public class SecurityConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(UserRepository userRepository){
+        return username -> {
+            User user = userRepository.findByEmail(username)
+                    .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+            return new org.springframework.security.core.userdetails.User(
+                    user.getEmail(),
+                    user.getPassword(),
+                    List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+            );
+        };
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+        http.csrf().disable();
+        http.headers().frameOptions().sameOrigin();
+        http.authorizeHttpRequests()
+                .requestMatchers("/register", "/", "/login", "/forgot-password", "/menu", "/h2-console/**", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/orders", "/order/**").authenticated()
+                .anyRequest().authenticated()
+                .and()
+                .formLogin().loginPage("/login").permitAll()
+                .defaultSuccessUrl("/", true)
+                .and()
+                .logout().permitAll();
+
+        return http.build();
+    }
+
+    @Bean
+    public CommandLineRunner createDefaultAdmin(UserService userService){
+        return args -> {
+            try{
+                if(userService.findByEmail("admin@local").isEmpty()){
+                    User admin = new User();
+                    admin.setName("Administrator");
+                    admin.setEmail("admin@local");
+                    admin.setPassword("adminpass");
+                    admin.setRole(John.Restaurant.model.Role.ADMIN);
+                    userService.registerNewUser(admin);
+                }
+            }catch(Exception ignored){}
+        };
+    }
+}

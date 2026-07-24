@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders | FOODUNO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8fafc] font-sans min-h-screen flex flex-col">
+    <div th:replace="fragments :: header"></div>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="text-4xl font-bold text-[#ff5722]">All Orders</h1>
+                <p class="text-gray-600">See every order placed by your customers.</p>
+            </div>
+            <a th:href="@{/admin/dishes}" class="bg-[#ff5722] text-white px-4 py-2 rounded-full">Manage Dishes</a>
+        </div>
+
+        <div th:if="${orders.isEmpty()}" class="p-8 bg-white rounded-3xl shadow-sm text-center text-gray-600">
+            No orders yet.
+        </div>
+
+        <div class="space-y-6" th:if="${!orders.isEmpty()}">
+            <div th:each="order : ${orders}" class="bg-white rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#ff5722]">Order #<span th:text="${order.id}">1</span></h2>
+                        <p class="text-gray-500">User: <span th:text="${order.user.name}">Name</span> · <span th:text="${order.user.email}">email</span></p>
+                    </div>
+                    <span class="text-green-600 font-semibold" th:text="${order.status}">Placed</span>
+                </div>
+                <div class="grid gap-3 md:grid-cols-2">
+                    <div th:each="item : ${order.items}" class="rounded-2xl border border-gray-100 p-4">
+                        <h3 class="font-semibold text-lg" th:text="${item.dish.name}">Dish name</h3>
+                        <p class="text-gray-500" th:text="${item.dish.description}">Dish description</p>
+                        <p class="mt-2 text-sm">Quantity: <span th:text="${item.quantity}">1</span></p>
+                        <p class="mt-2 font-semibold">Subtotal: $<span th:text="${item.subTotal}">0.00</span></p>
+                    </div>
+                </div>
+                <div class="mt-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
+                    <div class="text-right font-semibold text-gray-700">Total: $<span th:text="${order.total}">0.00</span></div>
+                    <div class="flex flex-wrap gap-3 justify-end">
+                        <form th:if="${order.status != 'Completed'} and ${order.status != 'Cancelled'}" th:action="@{/admin/orders/cancel}" method="post">
+                            <input type="hidden" name="orderId" th:value="${order.id}" />
+                            <button type="submit" class="rounded-full bg-red-500 px-4 py-2 text-white text-sm font-semibold hover:bg-red-600 transition-all">Cancel</button>
+                        </form>
+                        <form th:if="${order.status != 'Completed'} and ${order.status != 'Cancelled'}" th:action="@{/admin/orders/complete}" method="post">
+                            <input type="hidden" name="orderId" th:value="${order.id}" />
+                            <button type="submit" class="rounded-full bg-green-600 px-4 py-2 text-white text-sm font-semibold hover:bg-green-700 transition-all">Complete</button>
+                        </form>
+                        <span th:if="${order.status == 'Completed'}" class="rounded-full bg-green-50 px-4 py-2 text-sm font-semibold text-green-700">Completed</span>
+                        <span th:if="${order.status == 'Cancelled'}" class="rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">Cancelled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="fragments :: footer"></div>
+</body>
+</html>

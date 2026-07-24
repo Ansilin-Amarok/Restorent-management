@@ -1,13 +1,41 @@
 package John.Restaurant.Controller;
 
+import John.Restaurant.model.Cart;
+import John.Restaurant.repository.UserRepository;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 
 @Controller
 public class HomeController {
-    @GetMapping("/home")
+
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private John.Restaurant.service.RestaurantService restaurantService;
+
+    @ModelAttribute
+    public void addUserAttributes(Model model, Authentication authentication, HttpSession session){
+        if(authentication != null && authentication.isAuthenticated()){
+            String email = authentication.getName();
+            userRepository.findByEmail(email).ifPresent(u -> {
+                model.addAttribute("currentUserName", u.getName());
+                model.addAttribute("currentUserRole", u.getRole().name());
+            });
+        }
+        Cart cart = (Cart) session.getAttribute("cart");
+        model.addAttribute("cartSize", cart == null ? 0 : cart.getItems().size());
+        restaurantService.getPrimaryRestaurant().ifPresent(r -> {
+            model.addAttribute("restaurant", r);
+        });
+    }
+
+    @GetMapping("/")
     public String home(Model model){
         return "home";
     } 
@@ -15,9 +43,13 @@ public class HomeController {
     public String login(Model model){
         return "login";
     }
-     @GetMapping("/Register")
+     @GetMapping("/register")
     public String Register(Model model){
-        return "Register";
+        return "register";
+    }
+    @GetMapping("/db-console")
+    public String dbConsole(Model model){
+        return "db-console";
     }
     
 }

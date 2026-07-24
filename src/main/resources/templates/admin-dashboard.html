@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FOODUNO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f8fafc] font-sans min-h-screen flex flex-col">
+<div th:replace="fragments :: header"></div>
+
+<main class="flex-grow container mx-auto px-4 py-10">
+    <div class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-[#ff5722]">Admin Dashboard</h1>
+            <p class="text-gray-600">Quick access to dish management and orders.</p>
+        </div>
+        <div class="flex gap-3">
+            <a th:href="@{/admin/dishes}" class="inline-flex items-center justify-center rounded-full bg-[#ff5722] px-4 py-2 text-white font-semibold text-sm">Manage Dishes</a>
+            <a th:href="@{/admin/orders}" class="inline-flex items-center justify-center rounded-full border border-[#ff5722] px-4 py-2 text-[#ff5722] font-semibold text-sm">View Orders</a>
+        </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="text-xl font-semibold text-slate-900">Dishes</h3>
+            <p class="mt-3 text-4xl font-bold text-[#ff5722]" th:text="${totalDishes}">0</p>
+            <p class="mt-2 text-sm text-slate-600">Total dishes in the menu</p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="text-xl font-semibold text-slate-900">Orders</h3>
+            <p class="mt-3 text-4xl font-bold text-[#ff5722]" th:text="${totalOrders}">0</p>
+            <p class="mt-2 text-sm text-slate-600">Total orders received</p>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <h2 class="text-lg font-semibold text-slate-900">Recent actions</h2>
+        <p class="mt-2 text-sm text-slate-600">Use the buttons above to manage dishes or view orders. This dashboard keeps admin tasks focused.</p>
+    </div>
+</main>
+
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

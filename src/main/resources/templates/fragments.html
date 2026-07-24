@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .shadow-soft { box-shadow: 0 24px 72px rgba(15, 23, 42, 0.08); }
+    </style>
+</head>
+<body>
+<header th:fragment="header">
+    <nav class="border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div class="container mx-auto flex flex-wrap items-center justify-between gap-4 px-4 py-4">
+            <a th:href="@{/}" class="text-lg font-semibold tracking-tight text-slate-900">FOODUNO</a>
+
+            <!-- Non-admin navigation -->
+            <div sec:authorize="!hasRole('ADMIN')" class="flex flex-wrap items-center gap-1 text-sm font-medium text-slate-600">
+                <a th:href="@{/}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Home</a>
+                <a th:href="@{/menu}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Menu</a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/cart}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Cart (<span th:text="${cartSize != null ? cartSize : 0}">0</span>)</a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/orders}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">My Orders</a>
+            </div>
+
+            <!-- Admin-only navigation: dashboard, dishes, orders -->
+            <div sec:authorize="hasRole('ADMIN')" class="flex flex-wrap items-center gap-1 text-sm font-medium text-slate-600">
+                <a th:href="@{/admin}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Dashboard</a>
+                <a th:href="@{/admin/dishes}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Dishes</a>
+                <a th:href="@{/admin/orders}" class="rounded-full px-3 py-2 transition hover:bg-orange-50 hover:text-orange-600">Orders</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div sec:authorize="!isAuthenticated()" class="flex flex-wrap gap-2">
+                    <a th:href="@{/login}" class="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50">Login</a>
+                    <a th:href="@{/register}" class="rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">Register</a>
+                </div>
+                <div sec:authorize="isAuthenticated()" class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-medium text-slate-600">Hi, <span th:text="${currentUserName}">Guest</span></span>
+                    <form th:action="@{/logout}" method="post" class="inline">
+                        <button type="submit" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<footer th:fragment="footer">
+    <div class="bg-white border-t border-slate-200">
+        <div class="container mx-auto flex flex-col gap-4 px-4 py-5 text-sm text-slate-500 md:flex-row md:justify-between md:items-center">
+            <span>© 2026 FOODUNO</span>
+            <div class="flex flex-wrap gap-4">
+                <a href="#" class="hover:text-slate-900 transition">Contact</a>
+                <a href="#" class="hover:text-slate-900 transition">Privacy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
