@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            width: 100%;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .orders-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .order-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+        }
+        .order-item:last-child {
+            margin-bottom: 0;
+        }
+        .order-item-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .order-item-info {
+            font-size: 12px;
+            color: #666;
+            margin: 3px 0;
+        }
+        .delivery-person-item {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .delivery-person-item:last-child {
+            margin-bottom: 0;
+        }
+        .delivery-person-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .delivery-person-email {
+            font-size: 12px;
+            color: #666;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .content-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>📦 Assign Deliveries</h1>
+        <div>
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h2>Delivery Management</h2>
+            <p>Assign pending orders to delivery personnel</p>
+        </div>
+
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="content-section">
+            <!-- Left: Unassigned Orders -->
+            <div class="section">
+                <h2>📋 Pending Orders</h2>
+                <div th:if="${#lists.isEmpty(unassignedOrders)}" class="empty-message">
+                    No pending orders
+                </div>
+                <div th:unless="${#lists.isEmpty(unassignedOrders)}" class="orders-list">
+                    <div th:each="order : ${unassignedOrders}" class="order-item">
+                        <div class="order-item-title">Order #<span th:text="${order.id}"></span></div>
+                        <div class="order-item-info">
+                            <strong>Customer:</strong> <span th:text="${order.user.name}"></span>
+                        </div>
+                        <div class="order-item-info">
+                            <strong>Total:</strong> $<span th:text="${#numbers.formatDecimal(order.total, 1, 2)}"></span>
+                        </div>
+                        <div class="order-item-info">
+                            <strong>Items:</strong> <span th:text="${order.items.size()}"></span>
+                        </div>
+                        <div class="order-item-info">
+                            <strong>Placed:</strong> <span th:text="${#temporals.format(order.createdAt, 'MMM dd HH:mm')}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Delivery Assignment -->
+            <div class="section">
+                <h2>👤 Assign to Delivery</h2>
+                <form action="/admin/assign-delivery" method="post">
+                    <div class="form-group">
+                        <label for="orderId">Select Order *</label>
+                        <select id="orderId" name="orderId" required onchange="updateOrderDetails()">
+                            <option value="">-- Choose an order --</option>
+                            <option th:each="order : ${unassignedOrders}" 
+                                    th:value="${order.id}" 
+                                    th:text="'Order #' + ${order.id} + ' - ' + ${order.user.name} + ' ($' + ${#numbers.formatDecimal(order.total, 1, 2)} + ')'">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryPersonId">Select Delivery Person *</label>
+                        <select id="deliveryPersonId" name="deliveryPersonId" required>
+                            <option value="">-- Choose a delivery person --</option>
+                            <option th:each="person : ${deliveryPersons}" 
+                                    th:value="${person.id}" 
+                                    th:text="${person.name} + ' (' + ${person.email} + ')'">
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Assign Order</button>
+                </form>
+
+                <hr style="margin: 30px 0; border: none; border-top: 2px solid #eee;">
+
+                <h3 style="margin-bottom: 15px; color: #333;">Available Delivery Personnel</h3>
+                <div th:if="${#lists.isEmpty(deliveryPersons)}" class="empty-message">
+                    No delivery personnel available
+                </div>
+                <div th:unless="${#lists.isEmpty(deliveryPersons)}">
+                    <div th:each="person : ${deliveryPersons}" class="delivery-person-item">
+                        <div>
+                            <div class="delivery-person-name" th:text="${person.name}"></div>
+                            <div class="delivery-person-email" th:text="${person.email}"></div>
+                        </div>
+                        <span style="font-size: 12px; color: #999; background: #e9ecef; padding: 4px 8px; border-radius: 3px;">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

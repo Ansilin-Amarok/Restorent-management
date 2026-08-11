@@ -1,5 +1,5 @@
 package john.restaurant.model;
 
 public enum Role {
-    USER, ADMIN
+    USER, ADMIN, DELIVERY
 }

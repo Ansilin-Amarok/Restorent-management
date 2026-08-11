@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .navbar {
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 {
+            font-size: 24px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .order-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .order-id {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .order-info {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .order-status {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .status-assigned {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-out {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            background: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>🚚 Delivery Dashboard</h1>
+        <div>
+            <span th:text="'Welcome, ' + ${deliveryPersonName}"></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h2>Your Assigned Orders</h2>
+            <p>Track and manage your deliveries below</p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(assignedOrders)}" class="empty-message">
+            <p>No orders assigned yet. Check back soon!</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(assignedOrders)}" class="orders-grid">
+            <div th:each="order : ${assignedOrders}" class="order-card">
+                <div class="order-id">Order #<span th:text="${order.id}"></span></div>
+                
+                <div class="order-info">
+                    <strong>Customer:</strong> <span th:text="${order.user.name}"></span>
+                </div>
+                
+                <div class="order-info">
+                    <strong>Total:</strong> $<span th:text="${#numbers.formatDecimal(order.total, 1, 2)}"></span>
+                </div>
+                
+                <div class="order-info">
+                    <strong>Status:</strong>
+                    <span th:class="'order-status ' + 'status-' + ${order.deliveryStatus?.toLowerCase()?.replace(' ', '-')}"
+                          th:text="${order.deliveryStatus}"></span>
+                </div>
+                
+                <div class="order-info">
+                    <strong>Items:</strong> <span th:text="${order.items.size()}"></span> item(s)
+                </div>
+                
+                <div class="order-info" th:if="${order.assignedAt}">
+                    <strong>Assigned:</strong> <span th:text="${#temporals.format(order.assignedAt, 'MMM dd, yyyy HH:mm')}"></span>
+                </div>
+
+                <a th:href="'/delivery/track?orderId=' + ${order.id}" class="btn">Track Order</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

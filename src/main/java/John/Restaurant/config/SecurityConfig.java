@@ -45,6 +45,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests()
                 .requestMatchers("/register", "/", "/login", "/forgot-password", "/menu", "/h2-console/**", "/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/delivery/**").hasRole("DELIVERY")
                 .requestMatchers("/orders", "/order/**").authenticated()
                 .anyRequest().authenticated()
                 .and()
@@ -67,6 +68,15 @@ public class SecurityConfig {
                     admin.setPassword("adminpass");
                     admin.setRole(john.restaurant.model.Role.ADMIN);
                     userService.registerNewUser(admin);
+                }
+                
+                if(userService.findByEmail("delivery@local").isEmpty()){
+                    User delivery = new User();
+                    delivery.setName("Delivery Person");
+                    delivery.setEmail("delivery@local");
+                    delivery.setPassword("deliverypass");
+                    delivery.setRole(john.restaurant.model.Role.DELIVERY);
+                    userService.registerNewUser(delivery);
                 }
             }catch(Exception ignored){}
         };
