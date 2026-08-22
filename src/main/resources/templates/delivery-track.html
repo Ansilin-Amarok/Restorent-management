@@ -213,8 +213,8 @@
                     <p style="color: #666; font-size: 14px; margin-top: 5px;" 
                        th:text="'Placed: ' + ${#temporals.format(order.createdAt, 'MMM dd, yyyy HH:mm')}"></p>
                 </div>
-                <span th:class="'status-badge ' + 'status-' + ${order.deliveryStatus?.toLowerCase()?.replace(' ', '-')}"
-                      th:text="${order.deliveryStatus}"></span>
+                <span th:class="${'status-badge ' + 'status-' + (order.deliveryStatus != null ? order.deliveryStatus.toLowerCase().replace(' ', '-') : 'pending')}"
+                      th:text="${order.deliveryStatus != null ? order.deliveryStatus : 'Pending'}"></span>
             </div>
 
             <div class="info-row">

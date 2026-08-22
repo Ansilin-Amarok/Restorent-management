@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import jakarta.servlet.http.HttpSession;
+import org.springframework.security.core.Authentication;
+import john.restaurant.repository.UserRepository;
 import john.restaurant.model.Order;
 import john.restaurant.model.User;
 import john.restaurant.service.DeliveryService;
@@ -23,10 +24,17 @@ public class DeliveryController {
     @Autowired
     private OrderService orderService;
 
+    @Autowired
+    private UserRepository userRepository;
+
     @GetMapping("/delivery/dashboard")
-    public String deliveryDashboard(HttpSession session, Model model) {
-        User deliveryPerson = (User) session.getAttribute("user");
-        if (deliveryPerson == null || !"DELIVERY".equals(deliveryPerson.getRole().toString())) {
+    public String deliveryDashboard(Authentication authentication, Model model) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return "redirect:/login";
+        }
+        String email = authentication.getName();
+        User deliveryPerson = userRepository.findByEmail(email).orElse(null);
+        if (deliveryPerson == null || deliveryPerson.getRole() == null || deliveryPerson.getRole().name().equals("DELIVERY") == false) {
             return "redirect:/login";
         }
 
@@ -36,14 +44,18 @@ public class DeliveryController {
     }
 
     @GetMapping("/delivery/track")
-    public String trackOrder(@RequestParam Long orderId, HttpSession session, Model model) {
-        User deliveryPerson = (User) session.getAttribute("user");
-        if (deliveryPerson == null || !"DELIVERY".equals(deliveryPerson.getRole().toString())) {
+    public String trackOrder(@RequestParam Long orderId, Authentication authentication, Model model) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return "redirect:/login";
+        }
+        String email = authentication.getName();
+        User deliveryPerson = userRepository.findByEmail(email).orElse(null);
+        if (deliveryPerson == null || deliveryPerson.getRole() == null || !deliveryPerson.getRole().name().equals("DELIVERY")) {
             return "redirect:/login";
         }
 
         Order order = orderService.getOrderById(orderId).orElse(null);
-        if (order == null || !order.getDeliveryPerson().getId().equals(deliveryPerson.getId())) {
+        if (order == null || order.getDeliveryPerson() == null || !order.getDeliveryPerson().getId().equals(deliveryPerson.getId())) {
             return "redirect:/delivery/dashboard";
         }
 
@@ -55,15 +67,19 @@ public class DeliveryController {
     @PostMapping("/delivery/update-status")
     public String updateDeliveryStatus(@RequestParam Long orderId,
                                        @RequestParam String status,
-                                       HttpSession session,
+                                       Authentication authentication,
                                        RedirectAttributes redirectAttributes) {
-        User deliveryPerson = (User) session.getAttribute("user");
-        if (deliveryPerson == null || !"DELIVERY".equals(deliveryPerson.getRole().toString())) {
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return "redirect:/login";
+        }
+        String email = authentication.getName();
+        User deliveryPerson = userRepository.findByEmail(email).orElse(null);
+        if (deliveryPerson == null || deliveryPerson.getRole() == null || !deliveryPerson.getRole().name().equals("DELIVERY")) {
             return "redirect:/login";
         }
 
         Order order = orderService.getOrderById(orderId).orElse(null);
-        if (order != null && order.getDeliveryPerson().getId().equals(deliveryPerson.getId())) {
+        if (order != null && order.getDeliveryPerson() != null && order.getDeliveryPerson().getId().equals(deliveryPerson.getId())) {
             deliveryService.updateDeliveryStatus(orderId, status);
             redirectAttributes.addFlashAttribute("message", "Delivery status updated to: " + status);
         }

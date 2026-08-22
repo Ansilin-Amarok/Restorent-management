@@ -47,12 +47,27 @@ public class SecurityConfig {
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/delivery/**").hasRole("DELIVERY")
                 .requestMatchers("/orders", "/order/**").authenticated()
-                .anyRequest().authenticated()
-                .and()
-                .formLogin().loginPage("/login").permitAll()
-                .defaultSuccessUrl("/", true)
-                .and()
-                .logout().permitAll();
+                .anyRequest().authenticated();
+
+        http.formLogin(form -> form
+                .loginPage("/login")
+                .permitAll()
+                .successHandler((request, response, authentication) -> {
+                    boolean isAdmin = authentication.getAuthorities().stream()
+                            .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+                    boolean isDelivery = authentication.getAuthorities().stream()
+                            .anyMatch(authority -> authority.getAuthority().equals("ROLE_DELIVERY"));
+
+                    if (isAdmin) {
+                        response.sendRedirect(request.getContextPath() + "/admin");
+                    } else if (isDelivery) {
+                        response.sendRedirect(request.getContextPath() + "/delivery/dashboard");
+                    } else {
+                        response.sendRedirect(request.getContextPath() + "/");
+                    }
+                }));
+
+        http.logout(logout -> logout.permitAll());
 
         return http.build();
     }

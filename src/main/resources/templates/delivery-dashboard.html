@@ -155,8 +155,8 @@
                 
                 <div class="order-info">
                     <strong>Status:</strong>
-                    <span th:class="'order-status ' + 'status-' + ${order.deliveryStatus?.toLowerCase()?.replace(' ', '-')}"
-                          th:text="${order.deliveryStatus}"></span>
+                      <span th:class="${'order-status ' + 'status-' + (order.deliveryStatus != null ? order.deliveryStatus.toLowerCase().replace(' ', '-') : 'pending')}"
+                          th:text="${order.deliveryStatus != null ? order.deliveryStatus : 'Pending'}"></span>
                 </div>
                 
                 <div class="order-info">

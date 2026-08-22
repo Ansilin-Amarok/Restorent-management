@@ -24,11 +24,11 @@ public class DeliveryService {
     // Get all orders that need delivery assignment
     public List<Order> getUnassignedOrders() {
         return orderRepository.findAll().stream()
-                .filter(order -> order.getDeliveryPerson() == null && "Confirmed".equals(order.getStatus()))
-                .toList();
+            .filter(order -> order.getDeliveryPerson() == null &&
+                !("Cancelled".equals(order.getStatus()) || "Completed".equals(order.getStatus())))
+            .toList();
     }
 
-    // Assign order to delivery person
     public Order assignOrderToDelivery(Long orderId, Long deliveryPersonId) {
         Order order = orderRepository.findById(orderId).orElse(null);
         User deliveryPerson = userRepository.findById(deliveryPersonId).orElse(null);

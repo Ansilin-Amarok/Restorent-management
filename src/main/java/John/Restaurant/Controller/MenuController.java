@@ -135,6 +135,23 @@ public class MenuController {
         return "redirect:/orders";
     }
 
+    @GetMapping("/orders/track")
+    public String trackOrder(@RequestParam Long orderId, Authentication authentication, Model model){
+        if(authentication == null || !authentication.isAuthenticated()){
+            return "redirect:/login";
+        }
+        User user = userRepository.findByEmail(authentication.getName()).orElse(null);
+        if(user == null){
+            return "redirect:/login";
+        }
+        Order order = orderService.getOrderById(orderId).orElse(null);
+        if(order == null || !order.getUser().getId().equals(user.getId())){
+            return "redirect:/orders";
+        }
+        model.addAttribute("order", order);
+        return "order-track";
+    }
+
     @GetMapping("/orders")
     public String orders(Model model, Authentication authentication){
         if(authentication == null || !authentication.isAuthenticated()){
